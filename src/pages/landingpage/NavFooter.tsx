@@ -11,8 +11,6 @@ type LogoProps = {
 }
 
 export function Logo({ size = 38, dark = false }: LogoProps) {
-  const gradId = useId()
-
   return (
     <Link to="/" className="inline-flex items-center gap-2.5" aria-label="DigitalClass home">
       <img src="/images/logo.png" alt="DigitalClass" className="h-10 rounded-full w-10" />
