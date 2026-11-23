@@ -11,9 +11,9 @@ type LogoProps = {
 
 export function Logo({ dark = false }: LogoProps) {
   return (
-    <Link to="/" className="inline-flex items-center gap-2.5" aria-label="DigitalClass home">
-      <img src="/images/logo.png" alt="DigitalClass" className="h-10 rounded-full w-10" />
-      <span className={`text-[19px] font-extrabold tracking-[-.04em] ${dark ? 'text-white' : 'text-[#1b1744]'}`}>
+    <Link to="/" className="inline-flex items-center gap-2.5 max-[400px]:gap-2" aria-label="DigitalClass home">
+      <img src="/images/logo.png" alt="" className="h-10 w-10 rounded-full max-[400px]:h-9 max-[400px]:w-9" />
+      <span className={`text-[19px] font-extrabold tracking-[-.04em] max-[400px]:text-[17px] ${dark ? 'text-white' : 'text-[#1b1744]'}`}>
         Digital<span className={dark ? 'text-[#a9a3ff]' : 'text-[#4f46e5]'}>Class</span>
       </span>
     </Link>
@@ -61,7 +61,7 @@ export function Navbar() {
   return (<>
 
     <header className="sticky top-4 z-30 mx-auto mt-4 w-[min(1180px,calc(100%-32px))]">
-      <div className="relative flex h-16 items-center gap-3 rounded-full border border-white/90 bg-white/75 pr-3 pl-5 shadow-[0_12px_36px_rgba(70,60,150,.1)] backdrop-blur-xl max-[760px]:rounded-3xl">
+      <div className="relative flex h-16 items-center gap-3 rounded-full border border-white/90 bg-white/75 pr-3 pl-5 shadow-[0_12px_36px_rgba(70,60,150,.1)] backdrop-blur-xl max-[760px]:rounded-3xl max-[400px]:gap-2 max-[400px]:pr-2 max-[400px]:pl-3">
         <Logo />
 
         <button
@@ -74,7 +74,7 @@ export function Navbar() {
         </button>
 
         <div
-          className={`flex min-w-0 flex-1 items-center max-[760px]:absolute max-[760px]:top-[72px] max-[760px]:right-0 max-[760px]:left-0 max-[760px]:flex-col max-[760px]:items-stretch max-[760px]:rounded-3xl max-[760px]:border max-[760px]:border-white/90 max-[760px]:bg-white max-[760px]:p-3 max-[760px]:shadow-[0_20px_44px_rgba(50,40,110,.14)] ${menuOpen ? 'max-[760px]:flex' : 'max-[760px]:hidden'}`}
+          className={`flex min-w-0 flex-1 items-center max-[760px]:absolute max-[760px]:top-[72px] max-[760px]:right-0 max-[760px]:left-0 max-[760px]:max-h-[calc(100vh-112px)] max-[760px]:overflow-y-auto max-[760px]:overscroll-contain max-[760px]:flex-col max-[760px]:items-stretch max-[760px]:rounded-3xl max-[760px]:border max-[760px]:border-white/90 max-[760px]:bg-white max-[760px]:p-3 max-[760px]:shadow-[0_20px_44px_rgba(50,40,110,.14)] ${menuOpen ? 'max-[760px]:flex' : 'max-[760px]:hidden'}`}
         >
           <nav className="mx-auto flex items-center gap-1 max-[760px]:mx-0 max-[760px]:flex-col max-[760px]:items-stretch" aria-label="Main">
             <div className="relative">
@@ -165,7 +165,7 @@ const footerColumns = [
 export function Footer() {
   return (
     <>
-      <footer className="mx-auto mt-8 w-[min(1180px,calc(100%-32px))] overflow-hidden rounded-[32px] bg-[#1b1744] px-10 pt-12 pb-6 text-white max-[760px]:px-6">
+      <footer className="mx-auto mt-8 w-[min(1180px,calc(100%-32px))] overflow-hidden rounded-[32px] bg-[#1b1744] px-10 pt-12 pb-6 text-white max-[760px]:px-6 max-[560px]:rounded-[24px] max-[560px]:px-5 max-[560px]:pt-8">
         <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 max-[980px]:grid-cols-2 max-[560px]:grid-cols-1">
           <div>
             <Logo dark />

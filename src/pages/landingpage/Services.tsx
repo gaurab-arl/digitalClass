@@ -111,7 +111,7 @@ function Services() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate pt-[calc(25.72vw-24px)] pb-24"
+      className="relative isolate pt-[calc(25.72vw-24px)] pb-24 max-[520px]:pt-[calc(25.72vw-16px)] max-[520px]:pb-14"
       id="features"
     >
       <div
@@ -126,7 +126,7 @@ function Services() {
         />
       </div>
 
-      <div className={`${sectionClass} relative z-10 grid grid-cols-[1fr_1fr] items-center gap-14 max-[980px]:grid-cols-1`}>
+      <div className={`${sectionClass} relative z-10 grid grid-cols-[1fr_1fr] items-center gap-14 max-[980px]:grid-cols-1 max-[980px]:gap-9 max-[520px]:gap-6`}>
         <div>
           
 
@@ -158,7 +158,7 @@ function Services() {
         </div>
 
         {/* Right side: just the animated hat */}
-        <div className="grid min-h-[400px] place-items-center max-[980px]:min-h-[320px]">
+        <div className="grid min-h-[400px] place-items-center max-[980px]:min-h-[320px] max-[520px]:min-h-[260px]">
           <div ref={hatRef} className="will-change-transform">
             <img
               ref={hatImgRef}

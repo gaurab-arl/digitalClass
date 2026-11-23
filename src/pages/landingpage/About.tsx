@@ -72,7 +72,7 @@ function About() {
   return (
     <section
       ref={sectionRef}
-      className={`${sectionClass} grid grid-cols-[.9fr_1.1fr] items-center gap-12 pt-5 pb-[72px] max-[980px]:grid-cols-1`}
+      className={`${sectionClass} grid grid-cols-[.9fr_1.1fr] items-center gap-12 pt-5 pb-[72px] max-[980px]:grid-cols-1 max-[980px]:gap-8 max-[520px]:gap-6 max-[520px]:pb-12`}
       id="about"
     >
       <div>
@@ -121,7 +121,7 @@ function About() {
         {/* Position the card over the base; adjust w-[52%] to change its size. */}
         <div
           ref={cardRef}
-          className="absolute top-[30%] left-1/2 z-10 w-[52%] will-change-transform"
+          className="absolute top-[30%] left-1/2 z-10 w-[52%] max-[520px]:w-[58%] will-change-transform"
         >
           <img
             ref={cardImgRef}

@@ -18,9 +18,9 @@ function DemoModal({ onClose }: DemoModalProps) {
   }, [onClose])
 
   return (
-    <div className="fixed inset-0 z-40 grid place-items-center bg-[rgba(28,24,68,.38)] p-5" role="presentation" onClick={onClose}>
+    <div className="fixed inset-0 z-40 grid place-items-center overflow-y-auto bg-[rgba(28,24,68,.38)] p-4 sm:p-5" role="presentation" onClick={onClose}>
       <div
-        className="relative w-full max-w-[520px] rounded-3xl bg-white p-7 shadow-[0_24px_60px_rgba(28,24,68,.2)]"
+        className="relative my-auto max-h-[calc(100vh-32px)] w-full max-w-[520px] overflow-y-auto rounded-3xl bg-white p-5 shadow-[0_24px_60px_rgba(28,24,68,.2)] sm:max-h-[calc(100vh-40px)] sm:p-7"
         role="dialog"
         aria-modal="true"
         aria-labelledby="demo-title"
@@ -35,7 +35,7 @@ function DemoModal({ onClose }: DemoModalProps) {
           ×
         </button>
         <span className="inline-flex items-center gap-2 text-sm font-bold text-[#5b54d8]"><Play size={14} /> Watch Demo</span>
-        <h2 id="demo-title" className="my-2 text-[32px] leading-[1.1] font-extrabold tracking-[-.04em]">A classroom that stays in one place.</h2>
+        <h2 id="demo-title" className="my-2 text-[clamp(27px,7vw,32px)] leading-[1.1] font-extrabold tracking-[-.04em]">A classroom that stays in one place.</h2>
         <p className="text-[#6d6890] leading-[1.6]">DigitalClass is the workspace for the school day: what you are learning, what is due, and the help to get unstuck.</p>
         <ol className="mb-[18px] list-decimal pl-[18px] text-[#3e3a5e]">
           <li className="my-2">Open a class and see assignments, tests and resources together.</li>
