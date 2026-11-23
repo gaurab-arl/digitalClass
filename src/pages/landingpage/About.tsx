@@ -1,25 +1,77 @@
-import { Link } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
 import {
-  ArrowRight, BookOpen, Building2, Check, GraduationCap, Landmark,
-  Layers, Library, School, Sparkles, Zap,
+  ArrowRight, BookOpen, Building2, GraduationCap, Landmark,
+  Library, School, Sparkles,
 } from 'lucide-react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-import { buttonClass, eyebrowClass, h2Class, leadClass, sectionClass } from './styles'
+import { eyebrowClass, h2Class, leadClass, sectionClass } from './styles'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const partnerIcons = [School, Landmark, Building2, Library, GraduationCap, BookOpen]
 
-const stats = [
-  { value: '5K+', label: 'Classes Created', icon: Layers, tone: 'bg-[#e7eeff] text-[#4d6fe0]' },
-  { value: '200K+', label: 'Assignments Done', icon: Check, tone: 'bg-[#e5f7ef] text-[#2f9d6e]' },
-  { value: '99.9%', label: 'Uptime', icon: Zap, tone: 'bg-[#fff1e4] text-[#e0893d]' },
-]
-
 function About() {
-  const [featured, ...rest] = stats
-  const FeaturedIcon = featured.icon
+  const sectionRef = useRef<HTMLElement>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const cardImgRef = useRef<HTMLImageElement>(null)
+  const baseRef = useRef<HTMLImageElement>(null)
+
+  useEffect(() => {
+    if (!sectionRef.current || !cardRef.current || !cardImgRef.current || !baseRef.current) return
+
+    // Final resting pose: card centered above the base, tilted -30deg.
+    gsap.set(cardRef.current, { xPercent: -50, rotate: -30 })
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 75%',
+          once: true,
+        },
+      })
+
+      // The base eases in without moving position; the card glides down from
+      // the upper right and settles smoothly onto it (no bounce).
+      tl.fromTo(
+        baseRef.current,
+        {
+          y: -10,
+          opacity: 0,
+          scale: 0.94,
+          transformOrigin: '50% 100%',
+        },
+        {
+          y: -45,
+          opacity: 1,
+          scale: 1,
+          duration: 0.9,
+          ease: 'power2.out',
+        },
+      )
+
+      // Soft idle hover on the card image only, so the base stays resting.
+      gsap.to(cardImgRef.current, {
+        y: -8,
+        rotate: 1.5,
+        duration: 3,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        delay: 1.8,
+      })
+
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   return (
     <section
+      ref={sectionRef}
       className={`${sectionClass} grid grid-cols-[.9fr_1.1fr] items-center gap-12 pt-5 pb-[72px] max-[980px]:grid-cols-1`}
       id="about"
     >
@@ -29,58 +81,55 @@ function About() {
         <p className={leadClass}>
           Classes, deadlines and study help are usually scattered. DigitalClass brings together learning, collaboration and AI to make education more accessible, engaging and effective.
         </p>
-        <Link className={`${buttonClass} mt-[22px] min-h-12 px-5`} to="/signup">
-          Learn more <ArrowRight size={16} />
-        </Link>
 
-        <div className="mt-9">
-          <p className="mt-0 mb-[14px] text-[13px] text-[#8b87a4]">Trusted by leading schools &amp; institutions</p>
-          <div className="flex flex-wrap gap-[18px] text-[#b0acc4]" aria-hidden="true">
+        <a
+          href="#features"
+          className="group mt-7 inline-flex items-center gap-3 rounded-full border border-[#d9d5f5] bg-white/80 py-1.5 pr-1.5 pl-5 text-[15px] font-semibold text-[#2b2570] shadow-[0_8px_22px_-12px_rgba(76,69,214,.45)] backdrop-blur transition duration-300 hover:border-[#4c45d6] hover:bg-[#4c45d6] hover:text-white"
+        >
+          Learn more
+          <span className="grid size-9 place-items-center rounded-full bg-[#4c45d6] text-white transition duration-300 group-hover:bg-white group-hover:text-[#4c45d6]">
+            <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+          </span>
+        </a>
+
+        <div className="mt-10 flex items-center gap-4 max-[520px]:flex-col max-[520px]:items-start">
+          <div className="flex -space-x-2" aria-hidden="true">
             {partnerIcons.map((Icon, i) => (
-              <span className="grid size-9 place-items-center rounded-[10px] bg-white/55" key={i}><Icon size={18} /></span>
+              <span
+                className="grid size-10 place-items-center rounded-full border-2 border-[#f7f6ff] bg-white text-[#5a52e0] shadow-[0_6px_14px_-8px_rgba(76,69,214,.5)]"
+                key={i}
+              >
+                <Icon size={17} strokeWidth={1.9} />
+              </span>
             ))}
           </div>
+          <p className="m-0 max-w-[220px] text-[13px] leading-[1.5] text-[#8b87a4]">
+            Trusted by leading schools &amp; institutions
+          </p>
         </div>
       </div>
 
-      {/* Right side: a real panel so the column never collapses */}
-      <div className="relative overflow-hidden rounded-[28px] border border-white/80 bg-gradient-to-br from-[#f1efff] via-[#f6f4ff] to-[#e9f0ff] p-6 shadow-[0_24px_60px_-28px_rgba(76,69,214,.4)] max-[980px]:p-4">
-        <div
-          className="pointer-events-none absolute -top-16 -right-16 size-56 rounded-full bg-[#4c45d6]/10 blur-2xl"
-          aria-hidden="true"
+      {/* Right side: base rests at the bottom, tilted card floats above it */}
+      <div className="relative mx-auto w-full max-w-[560px] max-[980px]:max-w-[440px]">
+        <img
+          ref={baseRef}
+          src="/images/part1.png"
+          alt=""
+          className="relative -top-[2%] z-0 block h-auto w-full select-none"
+          draggable={false}
         />
+        {/* Position the card over the base; adjust w-[52%] to change its size. */}
         <div
-          className="pointer-events-none absolute -bottom-20 -left-10 size-56 rounded-full bg-[#3d6fe0]/10 blur-2xl"
-          aria-hidden="true"
-        />
-
-        <div className="relative grid gap-4">
-          {/* Featured stat */}
-          <article className="flex items-center gap-5 rounded-2xl border border-white/80 bg-white/90 p-6 shadow-[0_12px_30px_rgba(70,60,140,.1)]">
-            <span className={`grid size-14 shrink-0 place-items-center rounded-2xl ${featured.tone}`}>
-              <FeaturedIcon size={26} />
-            </span>
-            <div>
-              <strong className="block text-[44px] leading-none tracking-[-.04em] text-[#1b1744]">{featured.value}</strong>
-              <span className="mt-1 block text-sm text-[#7a7696]">{featured.label}</span>
-            </div>
-          </article>
-
-          {/* Supporting stats */}
-          <div className="grid grid-cols-2 gap-4 max-[520px]:grid-cols-1">
-            {rest.map(({ value, label, icon: Icon, tone }) => (
-              <article
-                className="grid grid-cols-[40px_1fr] items-center gap-3 rounded-2xl border border-white/80 bg-white/90 px-4 py-4 shadow-[0_12px_30px_rgba(70,60,140,.08)]"
-                key={label}
-              >
-                <span className={`grid size-10 place-items-center rounded-xl ${tone}`}><Icon size={18} /></span>
-                <div>
-                  <strong className="block text-xl tracking-[-.03em] text-[#1b1744]">{value}</strong>
-                  <span className="text-xs text-[#7a7696]">{label}</span>
-                </div>
-              </article>
-            ))}
-          </div>
+          ref={cardRef}
+          className="absolute top-[30%] left-1/2 z-10 w-[52%] will-change-transform"
+        >
+          <img
+            ref={cardImgRef}
+            src="/images/part2.png"
+            alt="DigitalClass card"
+            className="block h-auto w-full select-none drop-shadow-[0_24px_28px_rgba(70,60,140,.25)]"
+            draggable={false}
+          />
         </div>
       </div>
     </section>
