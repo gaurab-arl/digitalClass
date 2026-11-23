@@ -23,7 +23,8 @@
   --shadow: 0 12px 30px rgba(32, 38, 68, .055);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; 
+padding: 0; margin: 0; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--canvas); }
 body, button, input, select, textarea { font-family: 'DM Sans', 'Manrope', system-ui, sans-serif; }
 button, a { -webkit-tap-highlight-color: transparent; }

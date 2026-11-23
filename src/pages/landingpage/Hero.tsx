@@ -1,14 +1,51 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Play } from 'lucide-react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { buttonClass, sectionClass } from './styles'
+
+gsap.registerPlugin(ScrollTrigger)
 
 type HeroProps = {
   onWatchDemo: () => void
 }
 
 function Hero({ onWatchDemo }: HeroProps) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const heroImageRef = useRef<HTMLImageElement>(null)
+
+  useEffect(() => {
+    if (!sectionRef.current || !heroImageRef.current) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const ctx = gsap.context(() => {
+      gsap.to(heroImageRef.current, {
+        y: -8,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1.4,
+        },
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <section className={`${sectionClass} grid min-h-[620px] grid-cols-[.92fr_1.08fr] items-center gap-6 py-[18px] pb-9 max-[980px]:min-h-0 max-[980px]:grid-cols-1 max-[980px]:pt-3`}>
+    <section ref={sectionRef} className="relative min-h-[620px] max-[980px]:min-h-0">
+      <div className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 z-0 " aria-hidden="true">
+        <img
+          ref={heroImageRef}
+          src="/images/hero.png"
+          className="absolute inset-0 h-full w-full object-cover object-[center_35%] will-change-transform"
+          alt=""
+        />
+      </div>
+      <div className={`${sectionClass} relative z-10 grid min-h-[620px] grid-cols-[.92fr_1.08fr] items-center gap-6 py-[18px] pb-9 max-[980px]:min-h-0 max-[980px]:grid-cols-1 max-[980px]:pt-3`}>
       <div>
         <h1 className="m-0 max-w-[560px] text-[clamp(46px,5.5vw,72px)] leading-[1.05] font-extrabold tracking-[-.045em] text-[#1b1744] max-[760px]:text-[44px]">
           Learn Smarter, Together.
@@ -32,10 +69,10 @@ function Hero({ onWatchDemo }: HeroProps) {
           </button>
         </div>
       </div>
-      <div className="relative min-h-[460px] max-[980px]:min-h-0">
-        <img src='/images/hero.png' className="w-full h-full object-cover" alt="Hero" />
+     
       </div>
     </section>
+
   )
 }
 

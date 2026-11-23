@@ -15,8 +15,14 @@ const stats = [
 ]
 
 function About() {
+  const [featured, ...rest] = stats
+  const FeaturedIcon = featured.icon
+
   return (
-    <section className={`${sectionClass} grid grid-cols-[.9fr_1.1fr] items-center gap-9 pt-5 pb-[72px] max-[980px]:grid-cols-1`} id="about">
+    <section
+      className={`${sectionClass} grid grid-cols-[.9fr_1.1fr] items-center gap-12 pt-5 pb-[72px] max-[980px]:grid-cols-1`}
+      id="about"
+    >
       <div>
         <span className={eyebrowClass}><Sparkles size={16} /> About DigitalClass</span>
         <h2 className={h2Class}>Built for students. Designed for the future.</h2>
@@ -28,8 +34,8 @@ function About() {
         </Link>
 
         <div className="mt-9">
-          <p className="mt-0 mb-[14px] text-[13px] text-[#8b87a4]">Trusted by leading schools & institutions</p>
-          <div className="flex gap-[18px] text-[#b0acc4]" aria-hidden="true">
+          <p className="mt-0 mb-[14px] text-[13px] text-[#8b87a4]">Trusted by leading schools &amp; institutions</p>
+          <div className="flex flex-wrap gap-[18px] text-[#b0acc4]" aria-hidden="true">
             {partnerIcons.map((Icon, i) => (
               <span className="grid size-9 place-items-center rounded-[10px] bg-white/55" key={i}><Icon size={18} /></span>
             ))}
@@ -37,17 +43,44 @@ function About() {
         </div>
       </div>
 
-      <div className="relative">
-        <div className="absolute top-[16%] right-[2%] grid w-[min(230px,46%)] gap-3 max-[980px]:static max-[980px]:mt-[-40px] max-[980px]:w-full max-[980px]:px-3 max-[980px]:pb-3">
-          {stats.map(({ value, label, icon: Icon, tone }) => (
-            <article className="grid grid-cols-[40px_1fr] items-center gap-2.5 rounded-2xl border border-white/80 bg-white/[.94] px-3.5 py-3 shadow-[0_12px_30px_rgba(70,60,140,.1)]" key={label}>
-              <span className={`grid size-10 place-items-center rounded-xl ${tone}`}><Icon size={18} /></span>
-              <div>
-                <strong className="block text-base tracking-[-.03em]">{value}</strong>
-                <span className="text-xs text-[#7a7696]">{label}</span>
-              </div>
-            </article>
-          ))}
+      {/* Right side: a real panel so the column never collapses */}
+      <div className="relative overflow-hidden rounded-[28px] border border-white/80 bg-gradient-to-br from-[#f1efff] via-[#f6f4ff] to-[#e9f0ff] p-6 shadow-[0_24px_60px_-28px_rgba(76,69,214,.4)] max-[980px]:p-4">
+        <div
+          className="pointer-events-none absolute -top-16 -right-16 size-56 rounded-full bg-[#4c45d6]/10 blur-2xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-20 -left-10 size-56 rounded-full bg-[#3d6fe0]/10 blur-2xl"
+          aria-hidden="true"
+        />
+
+        <div className="relative grid gap-4">
+          {/* Featured stat */}
+          <article className="flex items-center gap-5 rounded-2xl border border-white/80 bg-white/90 p-6 shadow-[0_12px_30px_rgba(70,60,140,.1)]">
+            <span className={`grid size-14 shrink-0 place-items-center rounded-2xl ${featured.tone}`}>
+              <FeaturedIcon size={26} />
+            </span>
+            <div>
+              <strong className="block text-[44px] leading-none tracking-[-.04em] text-[#1b1744]">{featured.value}</strong>
+              <span className="mt-1 block text-sm text-[#7a7696]">{featured.label}</span>
+            </div>
+          </article>
+
+          {/* Supporting stats */}
+          <div className="grid grid-cols-2 gap-4 max-[520px]:grid-cols-1">
+            {rest.map(({ value, label, icon: Icon, tone }) => (
+              <article
+                className="grid grid-cols-[40px_1fr] items-center gap-3 rounded-2xl border border-white/80 bg-white/90 px-4 py-4 shadow-[0_12px_30px_rgba(70,60,140,.08)]"
+                key={label}
+              >
+                <span className={`grid size-10 place-items-center rounded-xl ${tone}`}><Icon size={18} /></span>
+                <div>
+                  <strong className="block text-xl tracking-[-.03em] text-[#1b1744]">{value}</strong>
+                  <span className="text-xs text-[#7a7696]">{label}</span>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

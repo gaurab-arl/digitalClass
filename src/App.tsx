@@ -4,7 +4,6 @@ import { Suspense, lazy } from 'react'
 const LandingPage = lazy(() => import('./pages/LandingPage'))
 const AuthPage = lazy(() => import('./pages/auth/AuthPage'))
 const WorkspacePage = lazy(() => import('./pages/WorkspacePage'))
-const AiLearningPage = lazy(() => import('./pages/AiLearningPage'))
 const AppShell = lazy(() => import('./components/AppShell'))
 
 function LegacyStudentRoute() {
@@ -23,7 +22,6 @@ function AppRoutes() {
         <Route path="/student/*" element={<LegacyStudentRoute />} />
         <Route path="/app/:role" element={<AppShell />}>
           <Route index element={<WorkspacePage />} />
-          <Route path="ai/:tool" element={<AiLearningPage />} />
           <Route path=":section" element={<WorkspacePage />} />
         </Route>
         <Route path="*" element={<LandingPage />} />

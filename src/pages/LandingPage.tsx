@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { Navbar, Footer } from './landingpage/NavFooter'
+import { Footer, Navbar } from './landingpage/NavFooter'
 import Hero from './landingpage/Hero'
 import Services from './landingpage/Services'
 import About from './landingpage/About'
@@ -12,8 +12,8 @@ function LandingPage() {
 
   return (
     <div className="min-h-screen overflow-clip bg-gradient-to-br from-[#F4F5FF] via-[#EAE8FF] to-[#DDE2FA] text-[#1b1744] [font-family:'Plus_Jakarta_Sans','DM_Sans',sans-serif]">
-      <Navbar />
-      <main>
+      <main className="relative isolate h-full">
+        <Navbar />
         <Hero onWatchDemo={() => setDemoOpen(true)} />
         <Services />
         <About />

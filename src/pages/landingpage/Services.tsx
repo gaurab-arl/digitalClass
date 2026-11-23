@@ -1,105 +1,175 @@
-import { Link } from 'react-router-dom'
-import {
-  BookOpen, CalendarDays, ChartNoAxesCombined, Check, LayoutDashboard,
-  Mail, Sparkles, UserRound,
-} from 'lucide-react'
-import { buttonClass, eyebrowClass, h2Class, leadClass, sectionClass } from './styles'
+import { useEffect, useRef } from 'react'
+import { BookOpen, Bot, ChartNoAxesCombined } from 'lucide-react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { h2Class, leadClass, sectionClass } from './styles'
 
-const featureCardClass =
-  'grid grid-cols-[46px_1fr] items-center gap-[14px] rounded-[18px] border border-white/[.9] bg-white/[.86] px-[18px] py-4 shadow-[0_10px_28px_rgba(86,74,160,.06)]'
+gsap.registerPlugin(ScrollTrigger)
 
 const features = [
   {
     id: 'ai-assistant',
     title: 'AI Study Assistant',
-    text: 'Get instant help and personalized study recommendations tied to the class you are actually taking.',
-    icon: Sparkles,
-    tone: 'bg-[#ece9ff] text-[#5a52e0]',
+    text: 'Instant help and study recommendations tied to the class you are actually taking.',
+    icon: Bot,
+    color: 'text-[#5a52e0]',
+    tint: 'bg-[#eceafd]',
   },
   {
     id: 'smart-classes',
     title: 'Smart Classes',
-    text: 'Organize notes, assignments and live classes effortlessly, so the next deadline is never a surprise.',
+    text: 'Notes, assignments and live classes organized, so the next deadline is never a surprise.',
     icon: BookOpen,
-    tone: 'bg-[#e7f0ff] text-[#3d6fe0]',
+    color: 'text-[#3d6fe0]',
+    tint: 'bg-[#e6f0ff]',
   },
   {
     id: 'track-progress',
     title: 'Track Progress',
-    text: 'Monitor performance with detailed insights across attendance, quizzes and results.',
+    text: 'Clear insights across attendance, quizzes and results.',
     icon: ChartNoAxesCombined,
-    tone: 'bg-[#efeaff] text-[#6a4ed8]',
+    color: 'text-[#6a4ed8]',
+    tint: 'bg-[#f0eafd]',
   },
 ]
 
-function WorkspacePreview() {
-  return (
-    <div className="relative grid min-h-[460px] place-items-center max-[980px]:min-h-[420px]">
-      <span className="absolute top-[8%] right-[6%] size-[280px] rounded-full border-[14px] border-white/55 shadow-[inset_0_0_0_1px_rgba(180,170,240,.25)]" aria-hidden="true" />
-      <span className="absolute top-[18%] left-[6%] grid h-10 w-12 place-items-center rounded-2xl bg-white text-[#7d90e8] shadow-[0_12px_28px_rgba(80,70,160,.12)]" aria-hidden="true"><Mail size={18} /></span>
-      <span className="absolute top-[4%] right-[8%] grid h-[52px] w-16 rotate-[12deg] place-items-center rounded-2xl bg-white text-[#6a62d8] shadow-[0_12px_28px_rgba(80,70,160,.12)]" aria-hidden="true"><BookOpen size={22} /></span>
-
-      <article className="relative grid w-full max-w-[460px] grid-cols-[64px_1fr] overflow-hidden rounded-[28px] border border-white/[.95] bg-white/[.94] shadow-[0_30px_60px_rgba(86,74,170,.14)] max-[760px]:grid-cols-[52px_1fr]" aria-label="Class workspace preview">
-        <div className="flex flex-col items-center gap-4 bg-[linear-gradient(180deg,#f7f6ff,#eef1ff)] py-[22px] text-[#8b87a8]" aria-hidden="true">
-          <span className="grid size-[34px] place-items-center rounded-[10px] bg-[#ece9ff] text-[#564ee0]"><LayoutDashboard size={16} /></span>
-          <span className="grid size-[34px] place-items-center rounded-[10px]"><BookOpen size={16} /></span>
-          <span className="grid size-[34px] place-items-center rounded-[10px]"><CalendarDays size={16} /></span>
-          <span className="grid size-[34px] place-items-center rounded-[10px]"><UserRound size={16} /></span>
-        </div>
-
-        <div className="px-[22px] pt-[22px] pb-[18px]">
-          <div className="flex items-center gap-3">
-            <span className="grid size-[42px] place-items-center rounded-xl bg-[#ece9ff] text-[#564ee0]"><BookOpen size={18} /></span>
-            <div>
-              <strong className="block text-base">Computer Science</strong>
-              <small className="text-[12.5px] text-[#7a7696]">Semester VI</small>
-            </div>
-            <Link className={`${buttonClass} ml-auto min-h-[34px] px-3 text-[12.5px] shadow-none max-[760px]:hidden`} to="/signup">Join Class</Link>
-          </div>
-
-          <div className="mt-[18px] mb-2 flex gap-[18px] border-b border-[#efedf6]">
-            <span className="border-b-2 border-[#4f46e5] pb-2.5 text-[13px] font-semibold text-[#1b1744]">Assignments</span>
-            <span className="pb-2.5 text-[13px] font-semibold text-[#8d89a6]">Tests</span>
-            <span className="pb-2.5 text-[13px] font-semibold text-[#8d89a6]">Resources</span>
-          </div>
-
-          <div className="grid grid-cols-[36px_1fr_auto] items-center gap-2.5 py-3">
-            <span className="grid size-9 place-items-center rounded-[10px] bg-[#e7f0ff] text-[#3c6fe0]"><BookOpen size={16} /></span>
-            <div><b className="block text-sm">Database Systems</b><small className="text-xs text-[#7a7696]">Due Nov 28</small></div>
-            <Check className="text-[#3caa78]" size={18} />
-          </div>
-          <div className="grid grid-cols-[36px_1fr_auto] items-center gap-2.5 py-3">
-            <span className="grid size-9 place-items-center rounded-[10px] bg-[#f1eaff] text-[#7a4de0]"><Sparkles size={16} /></span>
-            <div><b className="block text-sm">AI Quiz</b><small className="text-xs text-[#7a7696]">Due Nov 30</small></div>
-          </div>
-        </div>
-      </article>
-    </div>
-  )
-}
-
 function Services() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const cloudLayerRef = useRef<HTMLDivElement>(null)
+  const hatRef = useRef<HTMLDivElement>(null)
+  const hatImgRef = useRef<HTMLImageElement>(null)
+
+  useEffect(() => {
+    if (!sectionRef.current || !cloudLayerRef.current || !hatRef.current || !hatImgRef.current) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const ctx = gsap.context(() => {
+      gsap.to(cloudLayerRef.current, {
+        y: -14,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top bottom',
+          end: 'top top',
+          scrub: 1.4,
+        },
+      })
+
+      // Left side: heading block and feature cards rise in one after another.
+      gsap.fromTo(
+        '[data-reveal]',
+        { y: 28, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.7,
+          ease: 'power3.out',
+          stagger: 0.12,
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+            once: true,
+          },
+        },
+      )
+
+      // Slow, scroll-linked arrival: the hat drifts in from the far right
+      // and settles at the center of the right side.
+      gsap.fromTo(
+        hatRef.current,
+        { xPercent: 90, yPercent: -45, rotate: 28, opacity: 0, scale: 0.75 },
+        {
+          xPercent: 0,
+          yPercent: 0,
+          rotate: -6,
+          opacity: 1,
+          scale: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 85%',
+            end: 'center 55%',
+            scrub: 1.8,
+          },
+        },
+      )
+
+      // Gentle idle float (on the inner image so it doesn't fight the scroll tween).
+      gsap.to(hatImgRef.current, {
+        y: -14,
+        rotate: 3,
+        duration: 2.6,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <section className={`${sectionClass} grid grid-cols-[.9fr_1.1fr] items-center gap-12 pt-9 pb-20 max-[980px]:grid-cols-1`} id="features">
-      <div>
-        <span className={eyebrowClass}><Sparkles size={16} /> Powerful Features</span>
-        <h2 className={h2Class}>Everything you need for <span className="text-[#4c45d6]">better learning.</span></h2>
-        <p className={leadClass}>
-          From AI study tools to seamless class management — all in one place. DigitalClass replaces the scramble between notes, deadlines and “where was that file?”
-        </p>
-        <div className="mt-[26px] grid gap-3">
-          {features.map(({ id, title, text, icon: Icon, tone }) => (
-            <article className={featureCardClass} id={id} key={id}>
-              <span className={`grid size-[46px] place-items-center rounded-[14px] ${tone}`}><Icon size={18} /></span>
-              <div>
-                <b className="mb-[3px] block text-[15px]">{title}</b>
-                <p className="m-0 text-[13.5px] leading-[1.45] text-[#7a7696]">{text}</p>
-              </div>
-            </article>
-          ))}
+    <section
+      ref={sectionRef}
+      className="relative isolate pt-[calc(25.72vw-24px)] pb-24"
+      id="features"
+    >
+      <div
+        ref={cloudLayerRef}
+        className="pointer-events-none absolute inset-x-0 -top-[12.86vw] z-0 select-none"
+        aria-hidden="true"
+      >
+        <img
+          src="/images/cloud.png"
+          alt=""
+          className="block h-auto -translate-y-8 w-full opacity-90 [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_78%,transparent_100%)]"
+        />
+      </div>
+
+      <div className={`${sectionClass} relative z-10 grid grid-cols-[1fr_1fr] items-center gap-14 max-[980px]:grid-cols-1`}>
+        <div>
+          
+
+          <h2 data-reveal className={`${h2Class} mt-4`}>
+            Everything you need for <span className="text-[#4c45d6]">better learning.</span>
+          </h2>
+          <p data-reveal className={`${leadClass} max-w-[520px]`}>
+            From AI study tools to seamless class management, all in one place.
+          </p>
+
+          <ul className="m-0 mt-8 flex list-none flex-col gap-3 p-0">
+            {features.map(({ id, title, text, icon: Icon, color, tint }) => (
+              <li
+                id={id}
+                key={id}
+                data-reveal
+                className="group flex items-center gap-4 rounded-2xl border border-[#e4e0f7] bg-white/75 p-4 shadow-[0_10px_28px_-16px_rgba(76,69,214,0.35)] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-[#cfc9f3] hover:shadow-[0_16px_34px_-16px_rgba(76,69,214,0.45)]"
+              >
+                <div className={`grid size-12 shrink-0 place-items-center rounded-xl ${tint} transition duration-300 group-hover:scale-105`}>
+                  <Icon className={color} size={22} strokeWidth={1.9} />
+                </div>
+                <div>
+                  <b className="block text-[15px] text-[#1b1744]">{title}</b>
+                  <p className="m-0 mt-0.5 max-w-[420px] text-[13.5px] leading-[1.55] text-[#6d6890]">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Right side: just the animated hat */}
+        <div className="grid min-h-[400px] place-items-center max-[980px]:min-h-[320px]">
+          <div ref={hatRef} className="will-change-transform">
+            <img
+              ref={hatImgRef}
+              src="/images/hat.png"
+              alt="Graduation hat"
+              className="block w-[min(380px,80vw)] select-none"
+              draggable={false}
+            />
+          </div>
         </div>
       </div>
-      <WorkspacePreview />
     </section>
   )
 }
