@@ -38,7 +38,6 @@ export default function AuthPage() {
         <div className="w-full max-w-[420px] rounded-[28px] border border-white/[.95] bg-white/[.9] px-7 pt-8 pb-6 text-center shadow-[0_20px_50px_rgba(80,70,160,.08)]">
           <h1 className="mb-[22px] text-[28px] leading-[1.2] font-extrabold tracking-[-.03em]">{isSignup ? 'Create your account' : 'Sign in to continue'}</h1>
           <form className="grid gap-3 text-left" onSubmit={submit}>
-            {isSignup && <label className="grid gap-1.5 text-left text-[13px] font-bold text-[#514d70]">Full name<input className="min-h-12 w-full rounded-[14px] border border-[#e4e0f2] bg-[#fbfaff] px-[14px] text-sm font-medium text-[#1b1744] outline-none focus:border-[#8d86f0] focus:bg-white" name="name" required minLength={2} placeholder="Full name" autoComplete="name" /></label>}
             <label className="relative block">
               <Mail className="absolute top-[15px] left-3.5 text-[#9a96b0]" size={16} />
               <span className="sr-only">Email address</span>

@@ -8,51 +8,8 @@ const infoItems = [
 
 function ContactIllustration() {
   return (
-    <svg viewBox="0 0 360 250" className="mx-auto block h-auto w-full max-w-[340px]" role="img" aria-label="Illustration of an envelope and a paper plane">
-      {/* clouds */}
-      <g fill="#fff" fillOpacity=".14">
-        <ellipse cx="70" cy="60" rx="38" ry="14" />
-        <ellipse cx="96" cy="52" rx="26" ry="14" />
-        <ellipse cx="300" cy="170" rx="34" ry="12" />
-        <ellipse cx="322" cy="163" rx="20" ry="11" />
-      </g>
-
-      {/* dotted flight path */}
-      <path d="M150 128 C 170 40, 250 40, 262 70" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="2" strokeDasharray="2 7" strokeLinecap="round" />
-
-      {/* paper plane */}
-      <g transform="translate(250 38) rotate(14)">
-        <path d="M0 22 L72 0 L46 62 L33 38 Z" fill="#fff" />
-        <path d="M33 38 L72 0 L22 30 Z" fill="#d9d5ff" />
-        <path d="M33 38 L40 56 L46 62" fill="none" stroke="#b9b3f5" strokeWidth="2" strokeLinejoin="round" />
-      </g>
-
-      {/* chat bubble */}
-      <g transform="translate(34 102)">
-        <rect width="82" height="48" rx="16" fill="#fff" fillOpacity=".95" />
-        <path d="M18 46 L12 62 L36 47 Z" fill="#fff" fillOpacity=".95" />
-        <circle cx="26" cy="24" r="5" fill="#8b84ff" />
-        <circle cx="41" cy="24" r="5" fill="#a9a3ff" />
-        <circle cx="56" cy="24" r="5" fill="#c9c5ff" />
-      </g>
-
-      {/* envelope */}
-      <g transform="translate(112 118)">
-        <rect x="6" y="14" width="190" height="112" rx="16" fill="#000" fillOpacity=".12" />
-        <rect y="6" width="190" height="112" rx="16" fill="#fff" />
-        <path d="M0 22 Q0 6 16 6 H174 Q190 6 190 22 L103 78 Q95 83 87 78 Z" fill="#ece9ff" />
-        <path d="M6 112 L74 62 M184 112 L116 62" stroke="#e1deff" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="95" cy="62" r="14" fill="#5148e6" />
-        <path d="M89 62.5 l4.5 4.5 l8-9" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-
-      {/* sparkles */}
-      <g fill="#ffd66b">
-        <path d="M320 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" />
-        <path d="M46 196 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4 Z" />
-        <path d="M300 214 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" />
-      </g>
-    </svg>
+   <img src="/images/door.png" alt="Illustration of a school door with a welcome mat"
+    className="w-full object-cover select-none" />
   )
 }
 
@@ -95,9 +52,9 @@ function Contact() {
         </div>
 
         {/* Right: form */}
-        <div className="flex flex-col justify-center p-9 max-[560px]:p-6">
+        <div className="flex flex-col gap-5 justify-center p-9 max-[560px]:p-6">
           {sent ? (
-            <div className="grid place-items-center gap-3 py-10 text-center" role="status">
+            <div className="grid place-items-center gap-5 py-10 text-center" role="status">
               <span className="grid size-16 place-items-center rounded-full bg-[#e5f7ef] text-[#2f9d6e]"><Check size={30} /></span>
               <h3 className="m-0 text-2xl font-extrabold tracking-[-.03em] text-[#1b1744]">Request noted</h3>
               <p className="m-0 max-w-[340px] text-sm leading-[1.6] text-[#6d6890]">
@@ -108,7 +65,7 @@ function Contact() {
               </button>
             </div>
           ) : (
-            <form className="grid gap-4" onSubmit={event => { event.preventDefault(); setSent(true) }}>
+            <form className="grid gap-6" onSubmit={event => { event.preventDefault(); setSent(true) }}>
               <div>
                 <h3 className="m-0 text-2xl font-extrabold tracking-[-.03em] text-[#1b1744]">Send us a note</h3>
                 <p className="mt-1.5 mb-0 text-sm text-[#7a7696]">Fill this in and we will take it from there.</p>

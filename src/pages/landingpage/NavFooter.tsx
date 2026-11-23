@@ -61,7 +61,8 @@ export function Navbar() {
     setDrop(null)
   }
 
-  return (
+  return (<>
+
     <header className="sticky top-4 z-30 mx-auto mt-4 w-[min(1180px,calc(100%-32px))]">
       <div className="relative flex h-16 items-center gap-3 rounded-full border border-white/90 bg-white/75 pr-3 pl-5 shadow-[0_12px_36px_rgba(70,60,150,.1)] backdrop-blur-xl max-[760px]:rounded-3xl">
         <Logo />
@@ -137,6 +138,9 @@ export function Navbar() {
         </div>
       </div>
     </header>
+
+
+  </>
   )
 }
 
@@ -163,41 +167,43 @@ const footerColumns = [
 
 export function Footer() {
   return (
-    <footer className="mx-auto mt-8 w-[min(1180px,calc(100%-32px))] overflow-hidden rounded-[32px] bg-[#1b1744] px-10 pt-12 pb-6 text-white max-[760px]:px-6">
-      <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 max-[980px]:grid-cols-2 max-[560px]:grid-cols-1">
-        <div>
-          <Logo dark />
-          <p className="mt-4 mb-0 max-w-[280px] text-sm leading-[1.65] text-white/60">
-            An AI-powered classroom for modern education. Learn smarter, together.
-          </p>
-          <Link className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-[18px] text-sm font-bold text-[#1b1744] transition hover:-translate-y-px" to="/signup">
-            Start Learning <ArrowRight size={15} />
-          </Link>
-        </div>
+    <>
+      <footer className="mx-auto mt-8 w-[min(1180px,calc(100%-32px))] overflow-hidden rounded-[32px] bg-[#1b1744] px-10 pt-12 pb-6 text-white max-[760px]:px-6">
+        <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 max-[980px]:grid-cols-2 max-[560px]:grid-cols-1">
+          <div>
+            <Logo dark />
+            <p className="mt-4 mb-0 max-w-[280px] text-sm leading-[1.65] text-white/60">
+              An AI-powered classroom for modern education. Learn smarter, together.
+            </p>
 
-        {footerColumns.map(col => (
-          <div key={col.title}>
-            <h3 className="m-0 mb-4 text-[13px] font-bold tracking-[.08em] text-white/45 uppercase">{col.title}</h3>
+          </div>
+
+          {footerColumns.map(col => (
+            <div key={col.title}>
+              <h3 className="m-0 mb-4 text-[13px] font-bold tracking-[.08em] text-white/45 uppercase">{col.title}</h3>
+              <ul className="m-0 grid list-none gap-2.5 p-0">
+                {col.links.map(link => (
+                  <li key={link.label}>
+                    <a className="text-sm text-white/80 transition hover:text-white" href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <div>
+            <h3 className="m-0 mb-4 text-[13px] font-bold tracking-[.08em] text-white/45 uppercase">Account</h3>
             <ul className="m-0 grid list-none gap-2.5 p-0">
-              {col.links.map(link => (
-                <li key={link.label}>
-                  <a className="text-sm text-white/80 transition hover:text-white" href={link.href}>{link.label}</a>
-                </li>
-              ))}
+              <li><Link className="text-sm text-white/80 transition hover:text-white" to="/login">Sign in</Link></li>
+              <li><Link className="text-sm text-white/80 transition hover:text-white" to="/signup">Create account</Link></li>
             </ul>
           </div>
-        ))}
-
-        <div>
-          <h3 className="m-0 mb-4 text-[13px] font-bold tracking-[.08em] text-white/45 uppercase">Account</h3>
-          <ul className="m-0 grid list-none gap-2.5 p-0">
-            <li><Link className="text-sm text-white/80 transition hover:text-white" to="/login">Sign in</Link></li>
-            <li><Link className="text-sm text-white/80 transition hover:text-white" to="/signup">Create account</Link></li>
-          </ul>
         </div>
-      </div>
 
 
-    </footer>
+      </footer>
+      <div className='h-10 w-full'>
+
+      </div></>
   )
 }
