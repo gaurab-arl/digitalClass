@@ -1,5 +1,5 @@
 import { Link, NavLink, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { ChevronDown, LogOut, Settings2, Sparkles, X } from 'lucide-react'
+import { ChevronDown, LogOut, Settings2, X } from 'lucide-react'
 import { demoProfileNames, navForRole, roleFromString, roleOptions } from '../../../data/platform'
 import { Logo } from "../../../pages/landingpage/NavFooter"
 type DashNavProps = {

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, Check, Clock, Mail, MessageCircle, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Check, Mail, ShieldCheck } from 'lucide-react'
 import { buttonClass, fieldClass, sectionClass } from './styles'
 
 const infoItems = [

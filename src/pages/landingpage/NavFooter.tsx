@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
 import { buttonClass } from './styles'
@@ -6,11 +6,10 @@ import { buttonClass } from './styles'
 /* ---------- Logo ---------- */
 
 type LogoProps = {
-  size?: number
   dark?: boolean // use light wordmark on dark backgrounds
 }
 
-export function Logo({ size = 38, dark = false }: LogoProps) {
+export function Logo({ dark = false }: LogoProps) {
   return (
     <Link to="/" className="inline-flex items-center gap-2.5" aria-label="DigitalClass home">
       <img src="/images/logo.png" alt="DigitalClass" className="h-10 rounded-full w-10" />
