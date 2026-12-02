@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, NavLink, useNavigate, useParams } from 'react-router-dom'
 import { ChevronDown, LogOut, Settings2, X } from 'lucide-react'
 import { demoProfileNames, navForRole, roleFromString, roleOptions } from '../../../data/platform'
 import { Logo } from '../../../pages/landingpage/NavFooter'
@@ -12,7 +12,6 @@ type DashNavProps = {
 export default function DashNav({ open, onClose }: DashNavProps) {
   const { role: roleParam } = useParams()
   const role = roleFromString(roleParam)
-  const location = useLocation()
   const navigate = useNavigate()
   const displayName = localStorage.getItem('digitalclass-name') || demoProfileNames[role]
   const navigation = navForRole(role)
