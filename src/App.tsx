@@ -36,7 +36,7 @@ function AppRoutes() {
         <Route path="/student/*" element={<LegacyStudentRoute />} />
         <Route path="/app/:role" element={<AppShell />}>
           <Route index element={<WorkspacePage />} />
-          <Route path=":section" element={<WorkspacePage />} />
+          <Route path="*" element={<WorkspacePage />} />
         </Route>
         <Route path="*" element={<LandingPage />} />
       </Routes>

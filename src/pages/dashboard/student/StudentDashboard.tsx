@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { MissingSection, RoleBoard } from '../shared/RoleBoard'
 import {
   AiStudySpaceSection,
   ClassesSubjectsSection,
@@ -7,37 +7,89 @@ import {
   ResultsAttendanceExamsSection,
   StudyWorkSection,
 } from './sections'
+import type { AiToolKind } from './sections'
 import './student.css'
 
-export default function StudentDashboard() {
-  return (
-    <div className="student-workspace-container">
-      <Routes>
-        <Route index element={<OverviewSection />} />
-        <Route path="classes" element={<ClassesSubjectsSection mode="classes" />} />
-        <Route path="subjects" element={<ClassesSubjectsSection mode="subjects" />} />
-        <Route path="notes" element={<StudyWorkSection kind="notes" />} />
-        <Route path="assignments" element={<StudyWorkSection kind="assignments" />} />
-        <Route path="tests" element={<StudyWorkSection kind="tests" />} />
-        <Route path="quizzes" element={<StudyWorkSection kind="quizzes" />} />
-        <Route path="back-subjects" element={<StudyWorkSection kind="back-subjects" />} />
-        <Route path="results" element={<ResultsAttendanceExamsSection kind="results" />} />
-        <Route path="attendance" element={<ResultsAttendanceExamsSection kind="attendance" />} />
-        <Route path="examinations" element={<ResultsAttendanceExamsSection kind="examinations" />} />
-        <Route path="ai/assistant" element={<AiStudySpaceSection tool="assistant" />} />
-        <Route path="ai/roadmap" element={<AiStudySpaceSection tool="roadmap" />} />
-        <Route path="ai/planner" element={<AiStudySpaceSection tool="planner" />} />
-        <Route path="ai/quiz-generator" element={<AiStudySpaceSection tool="quiz-generator" />} />
-        <Route path="ai/exam-preparation" element={<AiStudySpaceSection tool="exam-preparation" />} />
-        <Route path="ai/performance" element={<AiStudySpaceSection tool="performance" />} />
-        <Route path="ai/notes" element={<AiStudySpaceSection tool="notes" />} />
-        <Route path="resources" element={<CommunityAccountSection kind="resources" />} />
-        <Route path="complaints" element={<CommunityAccountSection kind="complaints" />} />
-        <Route path="feedback" element={<CommunityAccountSection kind="feedback" />} />
-        <Route path="notifications" element={<CommunityAccountSection kind="notifications" />} />
-        <Route path="profile" element={<CommunityAccountSection kind="profile" />} />
-        <Route path="*" element={<Navigate to="/app/student" replace />} />
-      </Routes>
-    </div>
-  )
+const aiTools: AiToolKind[] = [
+  'assistant',
+  'roadmap',
+  'planner',
+  'quiz-generator',
+  'exam-preparation',
+  'performance',
+  'notes',
+]
+
+export default function StudentDashboard({ section = '' }: { section?: string }) {
+  if (!section) {
+    return (
+      <div className="student-workspace-container">
+        <OverviewSection />
+      </div>
+    )
+  }
+
+  if (section === 'classes' || section === 'subjects') {
+    return (
+      <div className="student-workspace-container">
+        <ClassesSubjectsSection mode={section} />
+      </div>
+    )
+  }
+
+  if (section === 'notes' || section === 'assignments' || section === 'tests' || section === 'quizzes' || section === 'back-subjects') {
+    return (
+      <div className="student-workspace-container">
+        <StudyWorkSection kind={section} />
+      </div>
+    )
+  }
+
+  if (section === 'results' || section === 'attendance' || section === 'examinations') {
+    return (
+      <div className="student-workspace-container">
+        <ResultsAttendanceExamsSection kind={section} />
+      </div>
+    )
+  }
+
+  if (section.startsWith('ai/')) {
+    const tool = section.slice(3) as AiToolKind
+    if (!aiTools.includes(tool)) return <MissingSection role="student" />
+    return (
+      <div className="student-workspace-container">
+        <AiStudySpaceSection tool={tool} />
+      </div>
+    )
+  }
+
+  if (section === 'resources' || section === 'complaints' || section === 'feedback' || section === 'notifications' || section === 'profile') {
+    return (
+      <div className="student-workspace-container">
+        <CommunityAccountSection kind={section} />
+      </div>
+    )
+  }
+
+  if (section === 'search') {
+    return (
+      <RoleBoard
+        spec={{
+          eyebrow: 'STUDENT · SEARCH',
+          title: 'Search',
+          subtitle: 'Sample classes, work, and notices from your semester.',
+          rows: [
+            { title: 'Data Structures · VI A', detail: 'Monday and Wednesday · Room 301', meta: 'Classes', status: 'Active' },
+            { title: 'Binary search tree', detail: 'Assignment due tomorrow morning', meta: 'Work', status: 'Due soon' },
+            { title: 'Mid-term result', detail: '42/50 published', meta: 'Results', status: 'Published' },
+          ],
+          asideTitle: 'Open a section for the full list.',
+          asideBody: 'Assignments, attendance, and the AI study space each have their own page.',
+          asideAction: { label: 'Open assignments', to: '/app/student/assignments' },
+        }}
+      />
+    )
+  }
+
+  return <MissingSection role="student" />
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { INITIAL_USER_ACCOUNTS, type PlatformUserAccount } from '../../../../data/dashboardData'
-import type { RoleId } from '../../../data/platform'
+import type { RoleId } from '../../../../data/platform'
 import { DataTable, PageHeader } from '../components'
 
 export default function UserManagementSection() {
