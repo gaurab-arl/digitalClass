@@ -44,9 +44,9 @@
 .role-empty {
   padding: 22px 24px;
   border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--surface);
-  box-shadow: 0 12px 32px rgba(80, 70, 160, .06);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff, #fdfcff 70%, #fbfaff);
+  box-shadow: 0 12px 32px rgba(80, 70, 160, .07);
 }
 
 .student-workspace-container .metric-card .metric-label,
@@ -206,7 +206,7 @@
 .admin-workspace-container .plain-button,
 .role-workspace .plain-button {
   background: var(--surface);
-  color: #423ac4;
+  color: #5750c9;
   border-color: var(--line);
 }
 
@@ -249,7 +249,8 @@
   gap: 18px;
   flex-wrap: wrap;
   background:
-    radial-gradient(circle at 92% 0%, rgba(139, 132, 255, .28), transparent 36%),
+    radial-gradient(circle at 92% 0%, rgba(139, 132, 255, .3), transparent 38%),
+    radial-gradient(circle at 4% 100%, rgba(249, 214, 244, .28), transparent 42%),
     linear-gradient(135deg, var(--surface), var(--canvas));
 }
 
@@ -262,9 +263,9 @@
 .role-stat {
   padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface);
-  box-shadow: 0 10px 24px rgba(80, 70, 160, .05);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff, #fbfaff);
+  box-shadow: 0 10px 24px rgba(80, 70, 160, .06);
 }
 
 .role-stat span {
@@ -297,7 +298,7 @@
   padding: 0 10px;
   border-radius: 999px;
   background: var(--blue-soft);
-  color: #423ac4;
+  color: #5750c9;
   font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
@@ -312,10 +313,10 @@
   flex-direction: column;
   gap: 12px;
   padding: 20px;
-  border-radius: 22px;
+  border-radius: 16px;
   color: white;
-  background: linear-gradient(160deg, #4f46e5, #7c74f5 70%, #c4bfff);
-  box-shadow: 0 16px 36px rgba(79, 70, 229, .2);
+  background: linear-gradient(160deg, #5750c9, #7f78ec 58%, #b9b3f5);
+  box-shadow: 0 16px 36px rgba(87, 80, 201, .22);
 }
 
 .role-side h2 {
@@ -330,7 +331,7 @@
   align-self: flex-start;
   margin-top: 8px;
   background: white;
-  color: #423ac4;
+  color: #5750c9;
 }
 
 .ai-studio {
