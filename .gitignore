@@ -5,3 +5,4 @@ vite.config.js
 vite.config.d.ts
 src/assets/classwise-reference.png
 src/assets/dashboard-reference.png
+.env
