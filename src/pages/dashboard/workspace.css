@@ -266,7 +266,10 @@
   border-radius: 14px;
   background: linear-gradient(180deg, #ffffff, #fbfaff);
   box-shadow: 0 10px 24px rgba(80, 70, 160, .06);
+  transition: transform .18s ease, box-shadow .18s ease;
 }
+
+.role-stat:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(80, 70, 160, .1); }
 
 .role-stat span {
   display: block;

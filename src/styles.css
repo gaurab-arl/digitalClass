@@ -456,6 +456,21 @@ html[data-theme='dark'] .contact-form,html[data-theme='dark'] .dialog-card,html[
     radial-gradient(ellipse at 6% 100%, rgba(249, 214, 244, .3), transparent 40%),
     var(--canvas);
 }
+.app-shell::before {
+  content: '';
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 28% 22%, rgba(139, 132, 255, .1), transparent 52%),
+    radial-gradient(ellipse at 74% 78%, rgba(249, 214, 244, .09), transparent 52%);
+  animation: ambient-drift 28s ease-in-out infinite alternate;
+}
+@keyframes ambient-drift {
+  from { transform: translate3d(-1.4%, -1%, 0); }
+  to { transform: translate3d(1.4%, 1%, 0); }
+}
 .app-sidebar { padding: 22px 16px 14px; border-right-color: rgba(230, 227, 246, .8); }
 .sidebar-top { padding: 0 5px 16px; }
 .sidebar-top .product-brand { color: #1b1744; font-size: 20px; letter-spacing: -.8px; }
