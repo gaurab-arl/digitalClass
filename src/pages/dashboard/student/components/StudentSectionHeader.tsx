@@ -14,13 +14,13 @@ export default function StudentSectionHeader({
   actions,
 }: StudentSectionHeaderProps) {
   return (
-    <header className="student-section-header">
-      <div>
-        <span className="page-eyebrow">{eyebrow}</span>
-        <h2>{title}</h2>
+    <header className="dc-hero-banner">
+      <div className="dc-hero-banner-copy">
+        <span className="dc-hero-banner-eyebrow">{eyebrow}</span>
+        <h1>{title}</h1>
         <p>{subtitle}</p>
       </div>
-      {actions && <div className="student-section-actions">{actions}</div>}
+      {actions && <div className="dc-hero-banner-actions">{actions}</div>}
     </header>
   )
 }

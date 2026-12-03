@@ -8,12 +8,13 @@ interface PageHeaderProps {
 
 export default function PageHeader({ title, subtitle, actions }: PageHeaderProps) {
   return (
-    <header className="admin-page-header">
-      <div>
-        <h2>{title}</h2>
+    <header className="dc-hero-banner">
+      <div className="dc-hero-banner-copy">
+        <span className="dc-hero-banner-eyebrow">Administration · Campus Console</span>
+        <h1>{title}</h1>
         <p>{subtitle}</p>
       </div>
-      {actions && <div className="admin-page-actions">{actions}</div>}
+      {actions && <div className="dc-hero-banner-actions">{actions}</div>}
     </header>
   )
 }

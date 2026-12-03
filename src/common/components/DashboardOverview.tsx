@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react'
-import { demoProfileNames, roleOptions } from '../../../data/platform'
-import type { RoleId } from '../../../data/platform'
-import { dashboardImages } from './dashboardImages'
-import type { DashboardData } from './types'
+import { demoProfileNames, roleOptions } from '../../data/platform'
+import type { RoleId } from '../../data/platform'
+import { dashboardImages } from '../../pages/dashboard/common/dashboardImages'
+import type { DashboardData } from '../../pages/dashboard/common/types'
 
 function ProgressChart({ values }: { values: number[] }) {
   const width = 620

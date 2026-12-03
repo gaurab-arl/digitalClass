@@ -56,30 +56,29 @@ export default function ClassesSubjectsSection({ mode }: ClassesSubjectsSectionP
             description="Clear your search or select another semester."
           />
         ) : (
-          <div className="student-table-wrap">
-            <table className="student-table">
-              <thead>
-                <tr>
-                  <th>{isClasses ? 'Class / Code' : 'Code'}</th>
-                  <th>{isClasses ? 'Course & Sections' : 'Subject'}</th>
-                  <th>Instructor</th>
-                  <th>{isClasses ? 'Semester' : 'Credits & Semester'}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filtered.map(course => (
-                  <tr key={course.id}>
-                    <td><strong>{course.code}</strong></td>
-                    <td>
-                      <strong>{course.title}</strong>
-                      {isClasses && <div><small>Sections: {course.sections.join(', ')}</small></div>}
-                    </td>
-                    <td>{course.assignedTeacher}</td>
-                    <td>{isClasses ? course.semester : `${course.credits} credits · ${course.semester}`}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="dc-class-grid">
+            {filtered.map(course => (
+              <article key={course.id} className="dc-class-card">
+                <div className="dc-class-banner">
+                  <small>{course.code} · {course.semester}</small>
+                  <h3>{course.title}</h3>
+                  <span>Instructor: {course.assignedTeacher}</span>
+                </div>
+                <div className="dc-class-body">
+                  <div className="flex flex-wrap gap-2">
+                    {course.sections.map(sec => (
+                      <span key={sec} className="role-pill">Section {sec}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="dc-class-footer">
+                  <span className="text-xs text-[#555C78]">
+                    {course.credits} credits
+                  </span>
+                  <span className="role-pill role-pill-green">Enrolled</span>
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </div>

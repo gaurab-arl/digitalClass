@@ -1,4 +1,4 @@
-import { MissingSection, RoleBoard } from '../shared/RoleBoard'
+import { MissingSection, RoleBoard } from '../../../common/components/RoleBoard'
 import {
   AiStudySpaceSection,
   ClassesSubjectsSection,

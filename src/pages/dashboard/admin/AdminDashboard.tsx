@@ -17,7 +17,7 @@ import TeachersSection from './sections/TeachersSection'
 import TimetableSection from './sections/TimetableSection'
 import UserManagementSection from './sections/UserManagementSection'
 import { boardFor } from '../shared/boards'
-import { MissingSection, RoleBoard } from '../shared/RoleBoard'
+import { MissingSection, RoleBoard } from '../../../common/components/RoleBoard'
 import './admin.css'
 
 const pages: Record<string, () => ReactElement> = {

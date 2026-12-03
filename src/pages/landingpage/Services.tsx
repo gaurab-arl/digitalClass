@@ -12,24 +12,24 @@ const features = [
     title: 'AI Study Assistant',
     text: 'Instant help and study recommendations tied to the class you are actually taking.',
     icon: Bot,
-    color: 'text-[#5a52e0]',
-    tint: 'bg-[#eceafd]',
+    color: 'text-[#6E7BF2]',
+    tint: 'bg-[#EEF0FF]',
   },
   {
     id: 'smart-classes',
     title: 'Smart Classes',
     text: 'Notes, assignments and live classes organized, so the next deadline is never a surprise.',
     icon: BookOpen,
-    color: 'text-[#3d6fe0]',
-    tint: 'bg-[#e6f0ff]',
+    color: 'text-[#4D588D]',
+    tint: 'bg-[#E5D9FF]/60',
   },
   {
     id: 'track-progress',
     title: 'Track Progress',
     text: 'Clear insights across attendance, quizzes and results.',
     icon: ChartNoAxesCombined,
-    color: 'text-[#6a4ed8]',
-    tint: 'bg-[#f0eafd]',
+    color: 'text-[#161933]',
+    tint: 'bg-[#FDE4D8]/70',
   },
 ]
 
@@ -131,7 +131,7 @@ function Services() {
           
 
           <h2 data-reveal className={`${h2Class} mt-4`}>
-            Everything you need for <span className="text-[#4c45d6]">better learning.</span>
+            Everything you need for <span className="text-[#6E7BF2]">better learning.</span>
           </h2>
           <p data-reveal className={`${leadClass} max-w-[520px]`}>
             From AI study tools to seamless class management, all in one place.
@@ -143,7 +143,7 @@ function Services() {
                 id={id}
                 key={id}
                 data-reveal
-                className="group flex items-center gap-4 rounded-2xl border border-[#e4e0f7] bg-white/75 p-4 shadow-[0_10px_28px_-16px_rgba(76,69,214,0.35)] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-[#cfc9f3] hover:shadow-[0_16px_34px_-16px_rgba(76,69,214,0.45)]"
+                className="group flex items-center gap-4 rounded-2xl border border-[#E1E4F3] bg-white/85 p-4 shadow-[0_10px_28px_-16px_rgba(22,25,51,0.18)] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-[#7686F5] hover:shadow-[0_16px_34px_-16px_rgba(110,123,242,0.3)]"
               >
                 <div className={`grid size-12 shrink-0 place-items-center rounded-xl ${tint} transition duration-300 group-hover:scale-105`}>
                   <Icon className={color} size={22} strokeWidth={1.9} />

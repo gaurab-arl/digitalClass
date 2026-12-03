@@ -74,8 +74,9 @@ function About() {
       ref={sectionRef}
       className={`${sectionClass} grid grid-cols-[.9fr_1.1fr] items-center gap-12 pt-5 pb-[72px] max-[980px]:grid-cols-1 max-[980px]:gap-8 max-[520px]:gap-6 max-[520px]:pb-12`}
       id="about"
+      data-home-reveal
     >
-      <div>
+      <div data-home-item>
         <span className={eyebrowClass}><Sparkles size={16} /> About DigitalClass</span>
         <h2 className={h2Class}>Built for students. Designed for the future.</h2>
         <p className={leadClass}>
@@ -84,10 +85,10 @@ function About() {
 
         <a
           href="#features"
-          className="group mt-7 inline-flex items-center gap-3 rounded-full border border-[#d9d5f5] bg-white/80 py-1.5 pr-1.5 pl-5 text-[15px] font-semibold text-[#2b2570] shadow-[0_8px_22px_-12px_rgba(76,69,214,.45)] backdrop-blur transition duration-300 hover:border-[#4c45d6] hover:bg-[#4c45d6] hover:text-white"
+          className="group mt-7 inline-flex items-center gap-3 rounded-full border border-[#E1E4F3] bg-white/90 py-1.5 pr-1.5 pl-5 text-[15px] font-semibold text-[#161933] shadow-[0_8px_22px_-12px_rgba(22,25,51,.25)] backdrop-blur transition duration-300 hover:border-[#161933] hover:bg-[#161933] hover:text-white"
         >
           Learn more
-          <span className="grid size-9 place-items-center rounded-full bg-[#4c45d6] text-white transition duration-300 group-hover:bg-white group-hover:text-[#4c45d6]">
+          <span className="grid size-9 place-items-center rounded-full bg-[#6E7BF2] text-white transition duration-300 group-hover:bg-white group-hover:text-[#161933]">
             <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" />
           </span>
         </a>
@@ -96,21 +97,21 @@ function About() {
           <div className="flex -space-x-2" aria-hidden="true">
             {partnerIcons.map((Icon, i) => (
               <span
-                className="grid size-10 place-items-center rounded-full border-2 border-[#f7f6ff] bg-white text-[#5a52e0] shadow-[0_6px_14px_-8px_rgba(76,69,214,.5)]"
+                className="grid size-10 place-items-center rounded-full border-2 border-[#EEF0FF] bg-white text-[#6E7BF2] shadow-[0_6px_14px_-8px_rgba(22,25,51,.25)]"
                 key={i}
               >
                 <Icon size={17} strokeWidth={1.9} />
               </span>
             ))}
           </div>
-          <p className="m-0 max-w-[220px] text-[13px] leading-[1.5] text-[#8b87a4]">
+          <p className="m-0 max-w-[220px] text-[13px] leading-[1.5] text-[#555C78]">
             Trusted by leading schools &amp; institutions
           </p>
         </div>
       </div>
 
       {/* Right side: base rests at the bottom, tilted card floats above it */}
-      <div className="relative mx-auto w-full max-w-[560px] max-[980px]:max-w-[440px]">
+      <div data-home-image className="relative mx-auto w-full max-w-[560px] max-[980px]:max-w-[440px]">
         <img
           ref={baseRef}
           src="/images/part1.png"

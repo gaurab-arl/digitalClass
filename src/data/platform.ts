@@ -1,8 +1,8 @@
 import {
-  Activity, AlarmClock, Album, Bell, BookCopy, BookOpen, BrainCircuit, BriefcaseBusiness,
+  Activity, AlarmClock, Album, Bell, BookCopy, BookOpen, BrainCircuit,
   CalendarDays, ChartNoAxesCombined, CheckSquare, ClipboardCheck, ClipboardList, FileBarChart,
-  FileClock, FileText, GraduationCap, LayoutDashboard, LibraryBig, Mail, MessageSquareWarning,
-  NotebookPen, Presentation, School, Settings, ShieldCheck, Sparkles, Users, UserRound,
+  FileClock, FileText, GraduationCap, LayoutDashboard, LibraryBig, MessageSquareWarning,
+  NotebookPen, School, Settings, ShieldCheck, Sparkles, Users, UserRound,
   UserRoundCheck,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -45,21 +45,16 @@ export const roleNavigation: Record<RoleId, NavigationItem[]> = {
   ],
   teacher: [
     item('Overview', '', 'Workspace', LayoutDashboard),
-    item('My classes', 'classes', 'Teaching', School), item('My subjects', 'subjects', 'Teaching', BookOpen),
-    item('Students', 'students', 'Teaching', Users), item('Notes', 'notes', 'Teaching', NotebookPen),
-    item('Assignments', 'assignments', 'Teaching', ClipboardList), item('Tests', 'tests', 'Teaching', ClipboardCheck),
-    item('Quizzes', 'quizzes', 'Teaching', CheckSquare), item('Attendance', 'attendance', 'Teaching', CalendarDays),
-    item('Results', 'results', 'Teaching', ChartNoAxesCombined), item('AI teaching tools', 'ai/tools', 'Teaching tools', BrainCircuit),
-    item('Messages', 'messages', 'Communication', Mail), item('Announcements', 'announcements', 'Communication', Bell),
+    item('My classes', 'classes', 'Classroom', School), item('Attendance', 'attendance', 'Classroom', CalendarDays),
+    item('Lesson progress', 'lessons', 'Classroom', BookOpen), item('Grade work', 'grading', 'Assessment', ClipboardCheck),
+    item('Class notes', 'class-notes', 'Classroom', NotebookPen), item('Announcements', 'announcements', 'Classroom', Bell),
+    item('Students', 'students', 'Classroom', Users),
     item('Profile & CV', 'profile', 'Account', UserRound),
   ],
   hod: [
-    item('Overview', '', 'Workspace', LayoutDashboard), item('Department', 'department', 'Department', School),
-    item('Students', 'students', 'Department', Users), item('Teachers', 'teachers', 'Department', UserRoundCheck),
-    item('Subjects', 'subjects', 'Academic operations', BookOpen), item('Teacher assignment', 'teacher-assignment', 'Academic operations', BriefcaseBusiness),
-    item('Examination', 'examinations', 'Academic operations', ClipboardCheck), item('Routine', 'routine', 'Academic operations', CalendarDays),
-    item('Workshops', 'workshops', 'Academic operations', Presentation), item('Academic analytics', 'analytics', 'Reports', ChartNoAxesCombined),
-    item('Reports', 'reports', 'Reports', FileBarChart), item('Announcements', 'announcements', 'Communication', Bell),
+    item('Overview', '', 'Workspace', LayoutDashboard), item('Faculty load', 'faculty-load', 'Department decisions', UserRoundCheck),
+    item('Syllabus & sign-off', 'coverage', 'Department decisions', BookOpen), item('Attendance watch', 'attendance-watch', 'Department decisions', Users),
+    item('Timetable clashes', 'timetable', 'Department decisions', CalendarDays), item('Circulars & reports', 'circulars-reports', 'Communication & records', FileBarChart),
     item('Profile', 'profile', 'Account', UserRound),
   ],
   parent: [

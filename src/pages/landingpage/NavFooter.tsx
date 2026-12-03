@@ -13,8 +13,8 @@ export function Logo({ dark = false }: LogoProps) {
   return (
     <Link to="/" className="inline-flex items-center gap-2.5 max-[400px]:gap-2" aria-label="DigitalClass home">
       <img src="/images/logo.png" alt="" className="h-10 w-10 rounded-full max-[400px]:h-9 max-[400px]:w-9" />
-      <span className={`text-[19px] font-extrabold tracking-[-.04em] max-[400px]:text-[17px] ${dark ? 'text-white' : 'text-[#1b1744]'}`}>
-        Digital<span className={dark ? 'text-[#a9a3ff]' : 'text-[#4f46e5]'}>Class</span>
+      <span className={`text-[19px] font-extrabold tracking-[-.04em] max-[400px]:text-[17px] ${dark ? 'text-white' : 'text-[#161933]'}`}>
+        Digital<span className={dark ? 'text-[#7C8CF8]' : 'text-[#6E7BF2]'}>Class</span>
       </span>
     </Link>
   )
@@ -35,16 +35,16 @@ const resourceLinks = [
 ]
 
 const navLinkClass =
-  'inline-flex h-10 items-center rounded-full px-4 text-[14.5px] font-semibold text-[#514d72] transition hover:bg-[#f1efff] hover:text-[#1b1744]'
+  'inline-flex h-10 items-center rounded-full px-4 text-[14.5px] font-semibold text-[#555C78] transition hover:bg-[#EEF0FF] hover:text-[#161933]'
 const dropPanelClass =
-  'absolute top-12 left-0 z-30 w-[280px] rounded-2xl border border-[#ece9fb] bg-white p-2 shadow-[0_20px_44px_rgba(62,52,130,.14)] max-[760px]:static max-[760px]:mt-1 max-[760px]:w-auto max-[760px]:shadow-none'
-const dropItemClass = 'block rounded-xl px-3 py-2.5 transition hover:bg-[#f4f1ff]'
+  'absolute top-12 left-0 z-30 w-[280px] rounded-2xl border border-[#E1E4F3] bg-white p-2 shadow-[0_20px_44px_rgba(22,25,51,.12)] max-[760px]:static max-[760px]:mt-1 max-[760px]:w-auto max-[760px]:shadow-none'
+const dropItemClass = 'block rounded-xl px-3 py-2.5 transition hover:bg-[#F3F4FF]'
 
 function DropItem({ title, detail }: { title: string; detail: string }) {
   return (
     <>
-      <strong className="block text-[13.5px] text-[#1b1744]">{title}</strong>
-      <small className="mt-0.5 block text-xs leading-[1.4] text-[#7a7696]">{detail}</small>
+      <strong className="block text-[13.5px] text-[#161933]">{title}</strong>
+      <small className="mt-0.5 block text-xs leading-[1.4] text-[#555C78]">{detail}</small>
     </>
   )
 }
@@ -165,7 +165,7 @@ const footerColumns = [
 export function Footer() {
   return (
     <>
-      <footer className="mx-auto mt-8 w-[min(1180px,calc(100%-32px))] overflow-hidden rounded-[32px] bg-[#1b1744] px-10 pt-12 pb-6 text-white max-[760px]:px-6 max-[560px]:rounded-[24px] max-[560px]:px-5 max-[560px]:pt-8">
+      <footer className="mx-auto mt-8 w-[min(1180px,calc(100%-32px))] overflow-hidden rounded-[32px] bg-[#14162E] px-10 pt-12 pb-6 text-white max-[760px]:px-6 max-[560px]:rounded-[24px] max-[560px]:px-5 max-[560px]:pt-8">
         <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 max-[980px]:grid-cols-2 max-[560px]:grid-cols-1">
           <div>
             <Logo dark />
