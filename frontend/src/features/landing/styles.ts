@@ -1,0 +1,5 @@
+export const section = 'mx-auto w-[min(1180px,calc(100%-40px))]'
+export const darkButton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-night px-6 font-semibold text-white transition hover:bg-[#2a2f5c]'
+export const lightButton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 font-semibold text-night transition hover:bg-[#e7e8ff]'
+export const heading = 'text-[32px] leading-[1.12] sm:text-[40px]'
+export const lead = 'mt-3 max-w-[60ch] text-[17px] leading-relaxed'

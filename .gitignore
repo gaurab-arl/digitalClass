@@ -1,10 +1,26 @@
+# Frontend
 node_modules/
 dist/
 *.tsbuildinfo
-vite.config.js
-vite.config.d.ts
-src/assets/classwise-reference.png
-src/assets/dashboard-reference.png
-.env
 
+# Backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+db.sqlite3
+/backend/media/
+/backend/staticfiles/
+
+# Secrets and local settings
+.env
+.env.local
+.env.*.local
+
+# Editors
+.vscode/
+.idea/
+.DS_Store
+
+# Local notes
 ARCHITECTURE_MIGRATION_PLAN.md
